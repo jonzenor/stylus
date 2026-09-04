@@ -93,7 +93,7 @@ No `!important` anywhere in this file; none was needed.
 ## Structure
 
 ```
-Stylus/esv/
+styles/esv/
 ├── README.md                  # you are here
 └── catppuccin.user.less       # the userstyle (Less, uses catppuccin's shared lib)
 ```

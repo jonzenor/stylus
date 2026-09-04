@@ -1,6 +1,10 @@
 // ==UserScript==
 // @name         Okta Shell Catppuccin
-// @namespace    github.com/jonzenor/lcars/Stylus/okta
+// @namespace    github.com/jonzenor/stylus/styles/okta
+// @homepageURL  https://github.com/jonzenor/stylus/tree/main/styles/okta
+// @downloadURL  https://github.com/jonzenor/stylus/raw/main/styles/okta/okta-shell-catppuccin.user.js
+// @updateURL    https://github.com/jonzenor/stylus/raw/main/styles/okta/okta-shell-catppuccin.user.js
+// @supportURL   https://github.com/jonzenor/stylus/issues
 // @version      0.1.0
 // @description  Themes the Okta End-User Dashboard's shadow-DOM navigation shell, which a Stylus userstyle cannot reach. Companion to catppuccin.user.less.
 // @author       FinalAsgard

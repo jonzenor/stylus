@@ -91,7 +91,7 @@ If your org is on the **Gen3 (Odyssey) widget** instead, these selectors won't m
 ## Structure
 
 ```
-Stylus/okta/
+styles/okta/
 ├── README.md                        # you are here
 ├── catppuccin.user.less             # userstyle — content area + sign-in widget
 └── okta-shell-catppuccin.user.js    # userscript — shadow-DOM navigation shell

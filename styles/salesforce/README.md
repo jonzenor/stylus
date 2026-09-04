@@ -27,7 +27,7 @@ The original idea was to swap the *entire* theme accent based on which env you'r
 ## Structure
 
 ```
-Stylus/salesforce/
+styles/salesforce/
 ├── README.md                  # you are here
 └── catppuccin.user.less       # the userstyle (Less, uses catppuccin's shared lib)
 ```
