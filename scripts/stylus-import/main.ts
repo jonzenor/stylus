@@ -27,6 +27,33 @@ const settings = {
   },
 };
 
+// Per-style variable values to bake into the export (accent, flavor, checkbox
+// state). Stylus reads `usercssData.vars[name].value`; leaving it unset means
+// "use the @var default". Only the export is affected, never the style files.
+type Overrides = Record<string, Record<string, string>>;
+const overrides: Overrides = JSON.parse(
+  await Deno.readTextFile(new URL("./overrides.json", import.meta.url)),
+);
+delete overrides._comment;
+
+function applyOverrides(dir: string, metadata: Record<string, any>) {
+  const wanted = overrides[dir];
+  if (!wanted) return;
+  const vars = metadata.vars ?? {};
+  for (const [name, value] of Object.entries(wanted)) {
+    const v = vars[name];
+    if (!v) throw new Error(`${dir}: no @var named "${name}" (has: ${Object.keys(vars).join(", ")})`);
+    if (v.type === "select" || v.type === "dropdown") {
+      const names = (v.options ?? []).map((o: { name: string }) => o.name);
+      if (!names.includes(value)) throw new Error(`${dir}: "${value}" is not an option of ${name} (options: ${names.join(", ")})`);
+    } else if (v.type === "checkbox") {
+      if (value !== "0" && value !== "1") throw new Error(`${dir}: checkbox ${name} must be "0" or "1", got "${value}"`);
+    }
+    v.value = value;
+  }
+  delete overrides[dir];
+}
+
 function getUserstyleFiles(): string[] {
   const files: string[] = [];
   for (const dir of Deno.readDirSync(STYLES_DIR)) {
@@ -50,6 +77,7 @@ for (const file of getUserstyleFiles()) {
   const block = content.match(/\/\*\s*==UserStyle==([\s\S]*?)==\/UserStyle==\s*\*\//);
   if (!block) throw new Error(`${file} has no ==UserStyle== block`);
   const { metadata } = usercssMeta.parse(block[1]);
+  applyOverrides(file.split("/").at(-2)!, metadata);
 
   if (!metadata.updateURL) {
     throw new Error(`${file} has no @updateURL; Stylus could not keep it current`);
@@ -68,8 +96,14 @@ for (const file of getUserstyleFiles()) {
 
   userstyle.originalDigest = await calcStyleDigest(userstyle);
   data.push(userstyle);
-  console.log(`+ ${metadata.name} (${metadata.version})`);
+  const chosen = Object.entries(metadata.vars ?? {})
+    .filter(([, v]: [string, any]) => v.value !== undefined && v.value !== null)
+    .map(([k, v]: [string, any]) => `${k}=${v.value}`).join(" ");
+  console.log(`+ ${metadata.name} (${metadata.version})${chosen ? "  [" + chosen + "]" : ""}`);
 }
+
+const unused = Object.keys(overrides);
+if (unused.length) throw new Error(`overrides.json names styles that do not exist: ${unused.join(", ")}`);
 
 await ensureDir(join(REPO_ROOT, "dist"));
 await Deno.writeTextFile(join(REPO_ROOT, "dist", "import.json"), JSON.stringify(data));

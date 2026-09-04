@@ -17,6 +17,8 @@ These files were split out of `jonzenor/lcars` (`Stylus/`) in September 2026 wit
 - The glob also takes `catppuccin-mocha.user.css` so the vanilla styles are included. `*.user.js` is skipped; Stylus backups cannot hold userscripts.
 - The script slices the `==UserStyle==` block out before handing it to `usercss-meta`. That library parses whatever text it is given and trips on any `@word` in a later code comment (three of our files say "@var" in prose). Stylus itself does the same slicing; upstream just never hit it.
 
+`scripts/stylus-import/overrides.json` maps `styles/<dir>` → `{ varName: value }` and is baked into each entry's `usercssData.vars[name].value`, which is where Stylus keeps a user's chosen setting. Select vars take the option *name* (the Less styles use lowercase `mauve`; the vanilla ones use `Mauve`), checkboxes take `"1"`/`"0"`. The script validates every override against the style's actual `@var` list and fails the build on a typo. Change the user's preferred accent there, not in the styles' `@var` defaults. `originalDigest` hashes `sourceCode` only, so vars do not affect update detection.
+
 `dist/` and `deno.lock` are git-ignored. No commit is needed to refresh the asset; pushing a style change is enough.
 
 ## Verifying a style without installing it

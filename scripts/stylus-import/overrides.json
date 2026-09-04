@@ -1,0 +1,10 @@
+{
+  "_comment": "Per-style variable values baked into import.json, keyed by styles/<dir>. Select vars take an option NAME (see the @var line in the style); checkboxes take \"1\" or \"0\". Styles or vars not listed keep the style's own default. The styles themselves are untouched.",
+  "agility":        { "accent": "Mauve" },
+  "claude-status":  { "accent": "Mauve" },
+  "esv":            { "accentColor": "mauve", "forceDark": "1" },
+  "learnscripture": { "accentColor": "mauve", "forceDark": "1" },
+  "okta":           { "accentColor": "mauve", "forceDark": "1" },
+  "salesforce":     { "accentColor": "mauve" },
+  "ynab":           { "accentColor": "mauve" }
+}

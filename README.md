@@ -11,7 +11,7 @@ Every imported style carries its `@updateURL`, so after this one-time seed they 
 
 The Okta shell **userscript** cannot ride along in a Stylus backup. Install it separately through Violentmonkey from the table below.
 
-The file is built by [`scripts/stylus-import/main.ts`](scripts/stylus-import/main.ts), the same approach as [catppuccin/userstyles](https://github.com/catppuccin/userstyles). Run it locally with `deno task stylus-import`; output lands in `dist/`, which is git-ignored.
+The file is built by [`scripts/stylus-import/main.ts`](scripts/stylus-import/main.ts), the same approach as [catppuccin/userstyles](https://github.com/catppuccin/userstyles). [`overrides.json`](scripts/stylus-import/overrides.json) next to it sets the accent, flavor, and checkbox values each style imports with, so a fresh machine lands on the exact settings I use rather than the styles' defaults. Edit that file to change them; the styles themselves are not touched. Run it locally with `deno task stylus-import`; output lands in `dist/`, which is git-ignored.
 
 ## Install one at a time
 
