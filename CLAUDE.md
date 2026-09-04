@@ -10,6 +10,15 @@ Every style's `@updateURL` points at `https://github.com/jonzenor/stylus/raw/mai
 
 These files were split out of `jonzenor/lcars` (`Stylus/`) in September 2026 with history preserved.
 
+## Stylus import file
+
+`scripts/stylus-import/main.ts` (Deno; `deno task stylus-import`) builds `dist/import.json`, a Stylus backup seeding every `styles/**/*.user.{less,css}` at once. `.github/workflows/stylus-import.yml` runs it on every push to `main` and uploads the file with `--clobber` to the release tagged `all-userstyles-export`, so the download URL in `README.md` never changes. Same design as catppuccin/userstyles, with two deliberate differences:
+
+- The glob also takes `catppuccin-mocha.user.css` so the vanilla styles are included. `*.user.js` is skipped; Stylus backups cannot hold userscripts.
+- The script slices the `==UserStyle==` block out before handing it to `usercss-meta`. That library parses whatever text it is given and trips on any `@word` in a later code comment (three of our files say "@var" in prose). Stylus itself does the same slicing; upstream just never hit it.
+
+`dist/` and `deno.lock` are git-ignored. No commit is needed to refresh the asset; pushing a style change is enough.
+
 ## Verifying a style without installing it
 
 Fetch a few public pages of the target site, rewrite root-relative `/static/`-style URLs to absolute, compile the `.user.less` with a local `less@4` (`npm install --prefix <scratch> less@4`; `npx` has hung), strip the `@-moz-document` wrapper from the output, inline it in a `<style>` in `<head>`, and screenshot with headless Chrome (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless=new --screenshot=... --window-size=1280,1100 file://...`). Compile against a `test.less` that prepends the `@var` defaults (`@lightFlavor: latte;` etc.) and points the lib import at a local copy of `https://userstyles.catppuccin.com/lib/std/v1.less`. Logged-in pages redirect to sign-in when fetched anonymously and still need a look in the real browser.

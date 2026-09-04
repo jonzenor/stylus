@@ -2,7 +2,18 @@
 
 Personal [Stylus](https://add0n.com/stylus.html) userstyles (and one userscript) that carry the [Catppuccin](https://catppuccin.com/) palette into sites I spend time in. Everything here is mine to break; nothing is an official Catppuccin port unless the table says so.
 
-## Install
+## Install everything at once
+
+1. Download [`import.json`](https://github.com/jonzenor/stylus/releases/download/all-userstyles-export/import.json). It is rebuilt by GitHub Actions on every push to `main`, so it always holds the current version of every style in this repo plus the recommended Stylus settings.
+2. Open Stylus's **Manage** page. In the sidebar under **Backup**, click **Import** and pick the file.
+
+Every imported style carries its `@updateURL`, so after this one-time seed they keep themselves current through Stylus's normal update check. Re-import the same file later to pick up styles added since; Stylus will ask about the ones already installed, and "keep" preserves any flavor or accent you changed.
+
+The Okta shell **userscript** cannot ride along in a Stylus backup. Install it separately through Violentmonkey from the table below.
+
+The file is built by [`scripts/stylus-import/main.ts`](scripts/stylus-import/main.ts), the same approach as [catppuccin/userstyles](https://github.com/catppuccin/userstyles). Run it locally with `deno task stylus-import`; output lands in `dist/`, which is git-ignored.
+
+## Install one at a time
 
 Click a link below with the Stylus extension installed and it will offer to install the style. Zen and Firefox need the **raw** link; a `file://` path will not work.
 

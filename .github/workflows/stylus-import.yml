@@ -1,0 +1,33 @@
+name: Build Stylus import
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "styles/**"
+      - "scripts/stylus-import/**"
+      - "deno.json"
+      - ".github/workflows/stylus-import.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Generate Stylus import
+        run: deno task stylus-import
+
+      - name: Upload release artifact
+        run: gh release upload --clobber all-userstyles-export ./dist/import.json
+        env:
+          GH_TOKEN: ${{ github.token }}
