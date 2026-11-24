@@ -4,7 +4,7 @@
 @homepageURL    https://github.com/jonzenor/stylus/tree/main/styles/agility
 @updateURL      https://github.com/jonzenor/stylus/raw/main/styles/agility/catppuccin-mocha.user.css
 @supportURL     https://github.com/jonzenor/stylus/issues
-@version        0.5.3
+@version        0.5.4
 @description    Catppuccin Mocha theme for Digital.ai Agility
 @author         you
 @preprocessor   default
@@ -1847,6 +1847,55 @@
   .story-card.blocked, .content.story-card.blocked {
     border-color: var(--ctp-red) !important;
   }
+
+  /* Card bottom tab (custom field shown under the card, e.g. Tags).
+     Sits as a sibling below .story-card; styled as a flap of the same card. */
+  .bottom-card-tab, .bottom-card-tab.customized-tab-value {
+    background-color: var(--ctp-mantle) !important;
+    background-image: none !important;
+    color: var(--ctp-subtext1) !important;
+    border: 1px solid var(--ctp-surface1) !important;
+    border-top: none !important;
+    border-radius: 0 0 6px 6px !important;
+    box-shadow: none !important;
+  }
+  .bottom-card-tab .tag-box {
+    background: transparent !important;
+  }
+  /* Tag pills. Agility names the colour as a class (yellow500, blue500, ...).
+     Each hue gets a tinted fill + border with the hue as text colour. Written out
+     per colour because chained custom properties do not resolve in Chrome's Stylus. */
+  .tag-holder {
+    background-color: color-mix(in srgb, var(--ctp-overlay2) 18%, transparent) !important;
+    border: 1px solid var(--ctp-overlay2) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+  .tag-holder .tag-value, .tag-holder .tag-link,
+  .bottom-card-tab .tag-holder .tag-link {
+    color: var(--ctp-text) !important;
+    background: transparent !important;
+    text-shadow: none !important;
+  }
+  .tag-holder .tag-link:hover { text-decoration: underline !important; }
+
+  .tag-holder[class*="red"]    { background-color: color-mix(in srgb, var(--ctp-red) 18%, transparent) !important;      border-color: var(--ctp-red) !important; }
+  .tag-holder[class*="red"] .tag-link    { color: var(--ctp-red) !important; }
+  .tag-holder[class*="orange"] { background-color: color-mix(in srgb, var(--ctp-peach) 18%, transparent) !important;    border-color: var(--ctp-peach) !important; }
+  .tag-holder[class*="orange"] .tag-link { color: var(--ctp-peach) !important; }
+  .tag-holder[class*="yellow"], .tag-holder[class*="amber"] { background-color: color-mix(in srgb, var(--ctp-yellow) 18%, transparent) !important; border-color: var(--ctp-yellow) !important; }
+  .tag-holder[class*="yellow"] .tag-link, .tag-holder[class*="amber"] .tag-link { color: var(--ctp-yellow) !important; }
+  .tag-holder[class*="green"], .tag-holder[class*="lime"] { background-color: color-mix(in srgb, var(--ctp-green) 18%, transparent) !important; border-color: var(--ctp-green) !important; }
+  .tag-holder[class*="green"] .tag-link, .tag-holder[class*="lime"] .tag-link { color: var(--ctp-green) !important; }
+  .tag-holder[class*="teal"], .tag-holder[class*="cyan"] { background-color: color-mix(in srgb, var(--ctp-teal) 18%, transparent) !important; border-color: var(--ctp-teal) !important; }
+  .tag-holder[class*="teal"] .tag-link, .tag-holder[class*="cyan"] .tag-link { color: var(--ctp-teal) !important; }
+  .tag-holder[class*="blue"]   { background-color: color-mix(in srgb, var(--ctp-blue) 18%, transparent) !important;     border-color: var(--ctp-blue) !important; }
+  .tag-holder[class*="blue"] .tag-link   { color: var(--ctp-blue) !important; }
+  .tag-holder[class*="purple"], .tag-holder[class*="violet"] { background-color: color-mix(in srgb, var(--ctp-mauve) 18%, transparent) !important; border-color: var(--ctp-mauve) !important; }
+  .tag-holder[class*="purple"] .tag-link, .tag-holder[class*="violet"] .tag-link { color: var(--ctp-mauve) !important; }
+  .tag-holder[class*="pink"], .tag-holder[class*="magenta"] { background-color: color-mix(in srgb, var(--ctp-pink) 18%, transparent) !important; border-color: var(--ctp-pink) !important; }
+  .tag-holder[class*="pink"] .tag-link, .tag-holder[class*="magenta"] .tag-link { color: var(--ctp-pink) !important; }
+
   /* Cards filtered out (faded) */
   .hidden-by-owner-filter { opacity: 0.4 !important; }
 
