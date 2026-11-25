@@ -4,7 +4,7 @@
 @homepageURL    https://github.com/jonzenor/stylus/tree/main/styles/agility
 @updateURL      https://github.com/jonzenor/stylus/raw/main/styles/agility/catppuccin-mocha.user.css
 @supportURL     https://github.com/jonzenor/stylus/issues
-@version        0.5.4
+@version        0.5.5
 @description    Catppuccin Mocha theme for Digital.ai Agility
 @author         you
 @preprocessor   default
@@ -1851,13 +1851,16 @@
   /* Card bottom tab (custom field shown under the card, e.g. Tags).
      Sits as a sibling below .story-card; styled as a flap of the same card. */
   .bottom-card-tab, .bottom-card-tab.customized-tab-value {
-    background-color: var(--ctp-mantle) !important;
+    background-color: var(--ctp-surface0) !important;
     background-image: none !important;
     color: var(--ctp-subtext1) !important;
     border: 1px solid var(--ctp-surface1) !important;
     border-top: none !important;
     border-radius: 0 0 6px 6px !important;
     box-shadow: none !important;
+  }
+  .story-card:hover + .bottom-card-tab {
+    background-color: var(--ctp-surface1) !important;
   }
   .bottom-card-tab .tag-box {
     background: transparent !important;
