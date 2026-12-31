@@ -4,7 +4,7 @@
 @homepageURL    https://github.com/jonzenor/stylus/tree/main/styles/agility
 @updateURL      https://github.com/jonzenor/stylus/raw/main/styles/agility/catppuccin-mocha.user.css
 @supportURL     https://github.com/jonzenor/stylus/issues
-@version        0.5.7
+@version        0.5.8
 @description    Catppuccin Mocha theme for Digital.ai Agility
 @author         you
 @preprocessor   default
@@ -3435,6 +3435,23 @@
   .myRoomContainer table.gridtable td.gg {
     vertical-align: middle !important;
     border-color: transparent transparent var(--ctp-surface0) !important;
+  }
+
+  /* The whole two-column page is one outer layout table, so the generic
+     `tr:hover td` rule lit up every nested cell at once. Clear all cells, then
+     restore striping and hover for individual grid rows only. */
+  .myRoomContainer .gplcontent td { background-color: transparent !important; }
+  .myRoomContainer table.gridtable > tbody > tr.gg:nth-child(even) > td {
+    background-color: color-mix(in srgb, var(--ctp-surface0) 40%, transparent) !important;
+  }
+  .myRoomContainer table.gridtable > tbody > tr.gg:hover > td {
+    background-color: color-mix(in srgb, var(--ctp-surface0) 75%, transparent) !important;
+  }
+  /* Selected row: the stock green glow bleeds through the row below it.
+     Mark the row with an accent bar instead. */
+  .myRoomContainer table.gridtable > tbody > tr.gg.selected { box-shadow: none !important; }
+  .myRoomContainer table.gridtable > tbody > tr.gg.selected > td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent) !important;
   }
 
   /* Status dropdown: .dd-table is the pill; the wrapper and the chevron cell
