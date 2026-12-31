@@ -4,7 +4,7 @@
 @homepageURL    https://github.com/jonzenor/stylus/tree/main/styles/agility
 @updateURL      https://github.com/jonzenor/stylus/raw/main/styles/agility/catppuccin-mocha.user.css
 @supportURL     https://github.com/jonzenor/stylus/issues
-@version        0.5.6
+@version        0.5.7
 @description    Catppuccin Mocha theme for Digital.ai Agility
 @author         you
 @preprocessor   default
@@ -3321,4 +3321,190 @@
   .tabcontent .description-link:hover {
     color: color-mix(in srgb, var(--accent) 70%, white) !important;
   }
+
+  /* ============ My Room (My Work / Dashboard / Timesheet / Inbox / ...) ============
+     Legacy gadget page. Agility's dark theme paints most of it from
+     `body[data-theme=dark]` rules, and several of our generic [class*="..."]
+     rules hit both a wrapper and its children here, producing doubled boxes.
+     Everything is scoped to .myRoomContainer. */
+
+  /* Tab strip — MUI tabs. Their textColorPrimary class matches the generic
+     button[class*="Primary"] rule, which filled every tab with solid blue. */
+  .myRoomContainer button[role="tab"],
+  .myRoomContainer button[class*="MuiTab-root"] {
+    background-color: transparent !important;
+    color: var(--ctp-subtext0) !important;
+    border: none !important;
+    border-radius: 6px 6px 0 0 !important;
+    box-shadow: none !important;
+  }
+  .myRoomContainer button[role="tab"] *,
+  .myRoomContainer button[class*="MuiTab-root"] * { color: inherit !important; }
+  .myRoomContainer button[role="tab"]:hover,
+  .myRoomContainer button[class*="MuiTab-root"]:hover {
+    background-color: var(--ctp-surface0) !important;
+    color: var(--ctp-text) !important;
+  }
+  .myRoomContainer button[role="tab"][aria-selected="true"],
+  .myRoomContainer button[class*="MuiTab-root"][class*="Mui-selected"] {
+    color: var(--accent) !important;
+  }
+  .myRoomContainer [class*="MuiTabs-indicator"] {
+    background-color: var(--accent) !important;
+  }
+
+  /* Owners filter row */
+  .myRoomContainer .myhomesummaryfilterpanel {
+    border-bottom-color: var(--ctp-surface0) !important;
+  }
+  .myRoomContainer .myhomesummaryfilterpanel .filter.item > label {
+    display: inline-block;
+    vertical-align: middle;
+    color: var(--ctp-subtext1) !important;
+  }
+  .myRoomContainer .myhomesummaryfilterpanel .lookup { vertical-align: middle; }
+
+  /* Wrench buttons: the wrapper (.actions) and the <a> inside both get the
+     generic button fill. Let only one of them draw the shape. */
+  .myRoomContainer .actions.iconButton > .quick-action-wrench {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .myRoomContainer .portal.actions,
+  .myRoomContainer .portal.actions:hover {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .myRoomContainer .portal.actions > .quick-action-wrench {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    margin-top: -4px;
+    border: 1px solid var(--ctp-surface2) !important;
+    border-radius: 50% !important;
+  }
+
+  /* Pager / Save / Cancel bar, including its sticky copy */
+  .myRoomContainer .actionbar-container {
+    background-color: transparent !important;
+  }
+  .myRoomContainer .sticky-actionbar-container {
+    background-color: var(--ctp-mantle) !important;
+    border-color: var(--ctp-surface1) !important;
+  }
+  .myRoomContainer .actionbar td { vertical-align: middle !important; }
+  .myRoomContainer .actionbar .buttoncontainer > * { vertical-align: middle !important; }
+  .myRoomContainer .inline-confirm-btn:not(.disabled):not(:disabled) {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--ctp-base) !important;
+    box-shadow: none !important;
+  }
+
+  /* Grid */
+  .myRoomContainer .grid-table-wrapper { scrollbar-color: var(--ctp-surface2) transparent !important; }
+  .myRoomContainer table.gridtable .header td {
+    background: var(--ctp-mantle) !important;
+    color: var(--ctp-subtext1) !important;
+    border-bottom: 1px solid var(--ctp-surface1) !important;
+    vertical-align: middle !important;
+  }
+  .myRoomContainer table.gridtable .header td a { color: var(--ctp-subtext1) !important; }
+  .myRoomContainer table.gridtable .header td a:hover { color: var(--accent) !important; }
+  .myRoomContainer table.gridtable .header td .svg-icon {
+    fill: var(--ctp-subtext0) !important;
+    vertical-align: middle;
+  }
+  /* The drag grip only shows on hover but still takes a line of its own in
+     narrow columns; lift it out of the flow so headers keep their height. */
+  .myRoomContainer table.gridtable .header td .col-swap-icon {
+    position: absolute;
+    margin-left: -4px;
+    transform: none !important;
+  }
+  .myRoomContainer table.gridtable .header td:has(.svg-header) { white-space: nowrap; }
+  /* "svg-header" matches the generic [class*="header"] bar styling */
+  .myRoomContainer .svg-icon.svg-header {
+    background-color: transparent !important;
+    border: none !important;
+  }
+  .myRoomContainer table.gridtable td.gg {
+    vertical-align: middle !important;
+    border-color: transparent transparent var(--ctp-surface0) !important;
+  }
+
+  /* Status dropdown: .dd-table is the pill; the wrapper and the chevron cell
+     only match the generic [class*="dropdown"] rule by name. Keep the
+     chevron's background-image. */
+  .myRoomContainer .dropdown.svdropdown,
+  .myRoomContainer .dropdown.svdropdown .dropdownbutton {
+    background-color: transparent !important;
+    border: none !important;
+  }
+  .myRoomContainer .dropdown.svdropdown .dd-container td {
+    background-color: transparent !important;
+    vertical-align: middle !important;
+  }
+  .myRoomContainer .dropdown.svdropdown .dd-table {
+    background-color: var(--ctp-surface0) !important;
+    border: 1px solid var(--ctp-surface2) !important;
+    box-shadow: none !important;
+  }
+  .myRoomContainer .dropdown.svdropdown .dd-table:hover {
+    background-color: var(--ctp-surface1) !important;
+  }
+  .myRoomContainer .dropdown.svdropdown .dd-table:focus-within {
+    border-color: var(--accent) !important;
+  }
+  /* Unsaved change (solid yellow in the stock theme) */
+  .myRoomContainer .dropdown.svdropdown.changed .dd-table {
+    background-color: color-mix(in srgb, var(--ctp-yellow) 20%, transparent) !important;
+    border-color: var(--ctp-yellow) !important;
+  }
+  .myRoomContainer .dropdown.svdropdown.changed .ddtext,
+  .myRoomContainer .dropdown.svdropdown.changed .ddtext * { color: var(--ctp-yellow) !important; }
+
+  /* Row action pill ("Close" + chevron) */
+  .myRoomContainer .grid-row-btn {
+    background-color: var(--ctp-surface0) !important;
+    border-color: var(--ctp-surface2) !important;
+    box-shadow: none !important;
+  }
+  .myRoomContainer .grid-row-btn:hover {
+    background-color: var(--ctp-surface1) !important;
+    border-color: var(--accent) !important;
+  }
+  .myRoomContainer .grid-row-btn [class*="quick-action"],
+  .myRoomContainer .grid-row-btn [class*="quick-action"]:hover {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Right column: Member Summary / Iteration Summary */
+  .myRoomContainer .gplr .titlebar {
+    background-color: var(--ctp-mantle) !important;
+    border-bottom: 1px solid var(--ctp-surface0) !important;
+    border-radius: 6px 6px 0 0;
+  }
+  .myRoomContainer .gplr .Detail.gadget table.detail,
+  .myRoomContainer .gplr .content {
+    background-color: transparent !important;
+    border-color: var(--ctp-surface0) !important;
+  }
+  .myRoomContainer .gplr .content td { vertical-align: middle !important; }
+  .myRoomContainer .gplr table.pane td { background-color: transparent !important; }
+  .myRoomContainer .gplr .AttributeLabel,
+  .myRoomContainer .gplr .AttributeLabel span { color: var(--ctp-subtext1) !important; }
+
+  /* Progress bars */
+  .myRoomContainer .progress-bar { background-color: var(--ctp-surface1) !important; }
+  /* The align="center" cell also centers the fill; pin it to the left edge */
+  .myRoomContainer .progress-bar .bar { margin: 0 auto 0 0; }
+  .myRoomContainer .progress-bar.track-todo-or-done .bar { background-color: var(--ctp-green) !important; }
+  .myRoomContainer .progress-bar.track-estimate-completion .bar { background-color: var(--ctp-blue) !important; }
 }
